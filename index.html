@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Valuation Site Inspection Data Sheet</h1>
+        <div class="meta-data">
+            <div><label>Ref No:</label><input type="text" placeholder="VAL/..."></div>
+            <div><label>Date:</label><input type="date"></div>
+            <div><label>Time:</label><input type="time"></div>
+            <div><label>Weather:</label><input type="text" placeholder="e.g., Sunny"></div>
+        </div>
+    </div>
+
+    <fieldset>
+        <legend>I. General Details & Identification</legend>
+        <div class="form-group">
+            <label>Property Address (Site vs Deed Mismatch?):</label>
+            <textarea placeholder="Enter full address..."></textarea>
+        </div>
+        <div class="form-group grid-2">
+            <div>
+                <label>Type of Loan:</label>
+                <input list="loanOptions" placeholder="Select or type manually...">
+                <datalist id="loanOptions">
+                    <option value="Home Loan">
+                    <option value="Construction Loan">
+                    <option value="Top-UP Loan">
+                    <option value="Mortgage/Land Against Property Loan">
+                    <option value="Education loan"></option>    
+                    </option>    
+                    </option>    
+                    </datalist>
+            </div>
+            <div>
+                <label>Bank / Client Name:</label>
+                <input list="bankOptions" placeholder="Select or type manually...">
+                <datalist id="bankOptions">
+                    <option value="State Bank of India (SBI)">
+                    <option value="Union Bank of India">
+                    <option value="Indian Bank">
+                    <option value="Canara Bank">
+                    <option value="ICICI Bank">
+                    <option value="HDFC Bank">
+                    <option value="AXIS Bank">
+                    <option value="Karur Vysya Bank">  
+                    </option>    
+                    </option>    
+                    </option>    
+                    </option>    
+                    </option>    
+                    </option>    
+                    </option>    
+                    </datalist>
+            </div>
+        </div>
+        <div class="form-group grid-2">
+            <div>
+                <label>Person Contacted:</label>
+                <input type="text" placeholder="Name & Relation">
+            </div>
+            <div>
+                <label>Current Usage:</label>
+                <select>
+                    <option>Residential</option>
+                    <option>Commercial</option>
+                    <option>Industrial</option>
+                    <option>Mixed</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Occupancy Status:</label>
+            <div class="radio-group">
+                <label><input type="radio" name="occupancy" value="self"> Self-Occupied</label>
+                <label><input type="radio" name="occupancy" value="tenant"> Tenanted (Rent: ₹<input type="number" style="width: 80px; display:inline; border:none; border-bottom:1px solid #ccc"> )</label>
+                <label><input type="radio" name="occupancy" value="vacant"> Vacant</label>
+                <label><input type="radio" name="occupancy" value="construction"> Under Construction</label>
+            </div>
+        </div>
+    </fieldset>
+
+    <fieldset>
+        <legend>II. Location & Neighborhood (Macro)</legend>
+        <div class="grid-2">
+            <div class="form-group">
+                <label>Locality Class:</label>
+                <select>
+                    <option>Middle Class</option>
+                    <option>High Class</option>
+                    <option>EWS</option>
+                    <option>Slum</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Approach Road:</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="road" value="tar"> Tar</label>
+                    <label><input type="radio" name="road" value="conc"> Concrete</label>
+                    <label><input type="radio" name="road" value="mud"> Mud</label>
+                    <label>Width: <input type="text" style="width:60px"> ft</label>
+                </div>
+            </div>
+        </div>
+        <div class="grid-2">
+            <div class="form-group">
+                <label>Civic Amenities (Distance in KM):</label>
+                <div class="grid-2">
+                    <input type="text" placeholder="Bus/Metro">
+                    <input type="text" placeholder="School/Mkt">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Infrastructure:</label>
+                <div class="checklist-grid">
+                    <label><input type="checkbox"> Water (Municipality)</label>
+                    <label><input type="checkbox"> Borewell</label>
+                    <label><input type="checkbox"> Electricity</label>
+                    <label><input type="checkbox"> Sewerage</label>
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Negative Factors (High tension, noise, etc.):</label>
+            <input type="text">
+        </div>
+    </fieldset>
+
+    <fieldset>
+        <legend>III. Land & Site Characteristics</legend>
+        <div class="grid-2">
+            <div class="form-group">
+                <label>Plot/Survey No:</label>
+                <input type="text">
+            </div>
+            <div class="form-group">
+                <label>Total Land Area:</label>
+                <input type="text" placeholder="Deed vs Actual">
+            </div>
+        </div>
+        <div class="grid-2">
+            <div class="form-group">
+                <label>Shape & Topography:</label>
+                <input type="text" placeholder="e.g. Rectangular, Level">
+            </div>
+            <div class="form-group">
+                <label>Dimensions (Frontage x Depth):</label>
+                <input type="text" placeholder="e.g. 40' x 60'">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Boundaries (Four Corners):</label>
+            <div class="grid-4">
+                <input type="text" placeholder="North">
+                <input type="text" placeholder="South">
+                <input type="text" placeholder="East">
+                <input type="text" placeholder="West">
+            </div>
+        </div>
+    </fieldset>
+
+    <fieldset>
+        <legend>IV. Building Structure & Specs</legend>
+        <div class="grid-2">
+            <div class="form-group">
+                <label>Structure Type:</label>
+                <select>
+                    <option>RCC Framed</option>
+                    <option>Load Bearing</option>
+                    <option>Steel Structure</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Floors:</label>
+                <input type="text" placeholder="B + S + G + ...">
+            </div>
+        </div>
+        <div class="grid-2">
+            <div class="form-group">
+                <label>Construction Year:</label>
+                <input type="number" id="constYear" oninput="calculateAge()">
+            </div>
+            <div class="form-group">
+                <label>Maintenance Condition:</label>
+                <select>
+                    <option>Good</option>
+                    <option>Excellent</option>
+                    <option>Average</option>
+                    <option>Poor</option>
+                </select>
+            </div>
+        </div>
+    </fieldset>
+
+    <fieldset>
+        <legend>V. Internal Finishes & Accommodation</legend>
+        <div class="grid-2">
+            <div class="form-group">
+                <label>Flooring:</label>
+                <input type="text" placeholder="e.g. Vitrified Tiles">
+            </div>
+            <div class="form-group">
+                <label>Doors/Windows:</label>
+                <input type="text" placeholder="e.g. Teak / UPVC">
+            </div>
+        </div>
+        <div class="grid-2">
+            <div class="form-group">
+                <label>Kitchen:</label>
+                <input type="text" placeholder="e.g. Modular">
+            </div>
+            <div class="form-group">
+                <label>Electrical/Plumbing:</label>
+                <input type="text" placeholder="e.g. Concealed / Standard">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Accommodation Details (Room Config):</label>
+            <textarea placeholder="e.g. Hall, Kitchen, 2 Bedrooms, 2 Toilets..."></textarea>
+        </div>
+        <div class="form-group">
+            <label>Area Note (Super Built-up vs Carpet):</label>
+            <input type="text">
+        </div>
+    </fieldset>
+
+    <fieldset>
+        <legend>VI. Structural Health (Snag List)</legend>
+        <div class="grid-2">
+            <div class="form-group">
+                <label>Cracks:</label>
+                <select>
+                    <option>None</option>
+                    <option>Hairline</option>
+                    <option>Structural</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Dampness/Seepage:</label>
+                <div class="checklist-grid">
+                    <label><input type="checkbox"> Walls</label>
+                    <label><input type="checkbox"> Ceiling</label>
+                    <label><input type="checkbox"> Basement</label>
+                </div>
+            </div>
+        </div>
+        <div class="grid-2">
+            <div class="form-group">
+                <label>Termites / Settlement:</label>
+                <input type="text" placeholder="Notes...">
+            </div>
+        </div>
+    </fieldset>
+
+    <fieldset class="calc-section">
+        <legend>VII. Valuation Calculator</legend>
+        
+        <div class="form-group">
+            <label>Violations (Setbacks / Floor / Usage):</label>
+            <input type="text" placeholder="e.g. No setbacks on West side...">
+        </div>
+
+        <hr style="border:0; border-top:1px dashed #ccc; margin: 15px 0;">
+
+        <div class="print-block">
+            <h4>Part A & B: Land & Building</h4>
+            
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Land Area (Sq Yds):</label>
+                    <input type="number" id="landArea" class="input-highlight" placeholder="0" oninput="calculateValuation()">
+                </div>
+                <div class="form-group">
+                    <label>Land Rate (₹ per Sq Yd):</label>
+                    <input type="number" id="landRate" class="input-highlight" placeholder="0" oninput="calculateValuation()">
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Built-up Area (Sq Ft):</label>
+                    <input type="number" id="buildArea" class="input-highlight" placeholder="0" oninput="calculateValuation()">
+                </div>
+                <div class="form-group">
+                    <label>Construction Cost (₹ per Sq Ft):</label>
+                    <input type="number" id="buildRate" class="input-highlight" value="2000" oninput="calculateValuation()">
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Building Age (Years):</label>
+                    <input type="number" id="age" class="input-highlight" placeholder="0" oninput="calculateValuation()">
+                </div>
+                <div class="form-group">
+                    <label>Structure Life (Years):</label>
+                    <input type="number" id="totalLife" value="60" oninput="calculateValuation()">
+                </div>
+            </div>
+        </div>
+
+        <div class="print-block">
+            <h4>Part C: Amenities & Add-ons (Select all that apply)</h4>
+            <div class="amenity-grid">
+                <div class="amenity-item">
+                    <label><input type="checkbox" onchange="toggleAmenity(this, 'amWall', 100000)"> Compound Wall</label>
+                    <input type="number" id="amWall" value="0" oninput="calculateValuation()">
+                </div>
+                <div class="amenity-item">
+                    <label><input type="checkbox" onchange="toggleAmenity(this, 'amGate', 25000)"> Gate</label>
+                    <input type="number" id="amGate" value="0" oninput="calculateValuation()">
+                </div>
+                <div class="amenity-item">
+                    <label><input type="checkbox" onchange="toggleAmenity(this, 'amSump', 50000)"> Water Sump</label>
+                    <input type="number" id="amSump" value="0" oninput="calculateValuation()">
+                </div>
+                <div class="amenity-item">
+                    <label><input type="checkbox" onchange="toggleAmenity(this, 'amPark', 150000)"> Car Parking</label>
+                    <input type="number" id="amPark" value="0" oninput="calculateValuation()">
+                </div>
+                <div class="amenity-item">
+                    <label><input type="checkbox" onchange="toggleAmenity(this, 'amLift', 500000)"> Lift</label>
+                    <input type="number" id="amLift" value="0" oninput="calculateValuation()">
+                </div>
+                <div class="amenity-item">
+                    <label><input type="checkbox" onchange="toggleAmenity(this, 'amGen', 150000)"> Generator</label>
+                    <input type="number" id="amGen" value="0" oninput="calculateValuation()">
+                </div>
+                <div class="amenity-item">
+                    <label><input type="checkbox" onchange="toggleAmenity(this, 'amElec', 50000)"> Extra Electricity/Plumbing</label>
+                    <input type="number" id="amElec" value="0" oninput="calculateValuation()">
+                </div>
+                <div class="amenity-item">
+                    <label><input type="checkbox" onchange="toggleAmenity(this, 'amOther', 0)"> Other Miscellious</label>
+                    <input type="number" id="amOther" value="0" oninput="calculateValuation()">
+                </div>
+            </div>
+            
+            <div class="result-box">
+                <div class="result-row">
+                    <span>Land Value:</span>
+                    <span id="resLand">₹ 0</span>
+                </div>
+                <div class="result-row">
+                    <span>Depreciated Building Value:</span>
+                    <span id="resBuild">₹ 0</span>
+                </div>
+                <div class="result-row">
+                    <span>Amenities Total:</span>
+                    <span id="resAmenity">+ ₹ 0</span>
+                </div>
+                <div class="result-row final">
+                    <span>FINAL PROPERTY VALUE:</span>
+                    <span id="resFinal">₹ 0</span>
+                </div>
+            </div>
+        </div>
+    </fieldset>
+
+    <fieldset>
+        <legend>X. Photographic Evidence</legend>
+        <p style="font-size:12px; color:#666;">*Multi-select supported. Use ZIP buttons to save original quality.</p>
+        
+        <div class="image-grid">
+            <div class="image-card">
+                <div class="card-header">
+                    <h5>Front Elevation</h5>
+
+                </div>
+                <div class="upload-btn-wrapper">
+                    <button class="btn-upload">📸 Add Photos</button>
+                    <input type="file" accept="image/*" multiple onchange="handleMultiUpload(this, 'galleryFront')">
+                </div>
+                <div id="galleryFront" class="gallery-container"></div>
+            </div>
+
+            <div class="image-card">
+                <div class="card-header">
+                    <h5>Approach Road View</h5>
+    
+                </div>
+                <div class="upload-btn-wrapper">
+                    <button class="btn-upload">📸 Add Photos</button>
+                    <input type="file" accept="image/*" multiple onchange="handleMultiUpload(this, 'galleryRoad')">
+                </div>
+                <div id="galleryRoad" class="gallery-container"></div>
+            </div>
+
+            <div class="image-card">
+                <div class="card-header">
+                    <h5>Living Room / Hall</h5>
+    
+                </div>
+                <div class="upload-btn-wrapper">
+                    <button class="btn-upload">📸 Add Photos</button>
+                    <input type="file" accept="image/*" multiple onchange="handleMultiUpload(this, 'galleryHall')">
+                </div>
+                <div id="galleryHall" class="gallery-container"></div>
+            </div>
+
+            <div class="image-card">
+                <div class="card-header">
+                    <h5>Kitchen</h5>
+                    
+                </div>
+                <div class="upload-btn-wrapper">
+                    <button class="btn-upload">📸 Add Photos</button>
+                    <input type="file" accept="image/*" multiple onchange="handleMultiUpload(this, 'galleryKit')">
+                </div>
+                <div id="galleryKit" class="gallery-container"></div>
+            </div>
+
+            <div class="image-card">
+                <div class="card-header">
+                    <h5>Master Bedroom</h5>
+                    
+                </div>
+                <div class="upload-btn-wrapper">
+                    <button class="btn-upload">📸 Add Photos</button>
+                    <input type="file" accept="image/*" multiple onchange="handleMultiUpload(this, 'galleryBed')">
+                </div>
+                <div id="galleryBed" class="gallery-container"></div>
+            </div>
+
+            <div class="image-card">
+                <div class="card-header">
+                    <h5>Bathroom / Toilet</h5>
+                    
+                </div>
+                <div class="upload-btn-wrapper">
+                    <button class="btn-upload">📸 Add Photos</button>
+                    <input type="file" accept="image/*" multiple onchange="handleMultiUpload(this, 'galleryBath')">
+                </div>
+                <div id="galleryBath" class="gallery-container"></div>
+            </div>
+        </div>
+
+        <div class="form-group" style="margin-top: 15px;">
+            <label>Sketch:</label>
+            <div class="checklist-grid">
+                <label><input type="checkbox"> Rough Site Plan Drawn Separately</label>
+            </div>
+        </div>
+    </fieldset>
+
+    <div class="action-bar">
+        <button class="main-btn" onclick="resizeAndPrint()">🖨️ Print / Save PDF</button>
+        
+    </div>
+
+</div>
+
+<script src="Report.js"></script>
+
+</body>
+</html>
